@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | JC Tax Solutions Corp</title>
+  <meta name="description" content="Visítanos en Belle Glade o Clewiston, FL. Teléfono, WhatsApp, correo electrónico y formulario de contacto directo para JC Tax Solutions Corp.">
+  <style>
+    :root {
+      --navy: #1b4f72;
+      --navy-light: #2e86c1;
+      --gold: #f5a623;
+      --whatsapp: #25d366;
+      --bg: #f5f8fb;
+      --text: #243b53;
+      --gray: #5a7184;
+      --white: #ffffff;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text .sub { color: var(--gold); font-size: 0.65rem; font-weight: 400; letter-spacing: 3px; }
+
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: var(--white); font-weight: 500; padding: 6px 4px; border-bottom: 2px solid transparent; transition: border-color .2s; }
+    nav a:hover, nav a.active { border-color: var(--gold); }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Page Header */
+    .page-header { background: var(--navy); color: var(--white); padding: 50px 20px; text-align: center; }
+    .page-header h1 { font-size: 2rem; }
+    .page-header p { color: #cfe3f2; margin-top: 10px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+    /* Sections */
+    section { padding: 50px 20px; }
+
+    /* Locations Grid */
+    .locations { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
+    .location-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .location-card iframe { width: 100%; height: 200px; border: 0; display: block; }
+    .location-info { padding: 22px; }
+    .location-info h3 { color: var(--navy); margin-bottom: 10px; }
+    .location-info p { margin-bottom: 6px; font-size: 0.95rem; }
+    .location-info .label { font-weight: 600; color: var(--navy); }
+    .location-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .location-actions a { font-size: 0.9rem; padding: 8px 14px; border-radius: 6px; }
+
+    .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-align: center; }
+    .btn-dark { background: var(--navy); color: var(--white); }
+    .btn-secondary { background: var(--whatsapp); color: var(--white); }
+    .btn-primary { background: var(--gold); color: var(--navy); border: none; cursor: pointer; width: 100%; font-size: 1.05rem; padding: 14px; }
+    .btn-primary:hover { opacity: 0.95; }
+
+    /* Form Card Container */
+    .form-section { padding-top: 0; }
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 35px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      max-width: 750px;
+      margin: 0 auto;
+      border-top: 5px solid var(--gold);
+    }
+
+    .form-header { text-align: center; margin-bottom: 28px; }
+    .form-header h2 { color: var(--navy); font-size: 1.8rem; margin-bottom: 6px; }
+    .form-header p { color: var(--gray); font-size: 1rem; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 8px; font-size: 0.95rem; }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: #f8fafc;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-light);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(46, 134, 193, 0.15);
+    }
+
+    /* Radio Group */
+    .radio-group { display: flex; gap: 24px; margin-top: 6px; }
+    .radio-option { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500; color: var(--text); }
+    .radio-option input[type="radio"] { width: 18px; height: 18px; accent-color: var(--navy); cursor: pointer; }
+
+    /* Hours Card */
+    .hours-card { background: var(--white); border-radius: var(--radius); padding: 26px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); max-width: 750px; margin: 30px auto 0; border-top: 4px solid var(--navy-light); }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .hours-table td { padding: 8px 0; font-size: 0.95rem; border-bottom: 1px solid #eee; }
+    .hours-table td:first-child { font-weight: 600; color: var(--navy); width: 60%; }
+
+    /* Footer */
+    footer { background: var(--navy); color: #cfe3f2; padding: 40px 20px 20px; text-align: center; font-size: 0.9rem; margin-top: 40px; }
+    footer .logo { display: inline-block; margin-bottom: 8px; font-weight: 700; color: var(--white); }
+    footer .logo span { color: var(--gold); display: block; font-size: 0.65rem; font-weight: 400; letter-spacing: 3px; }
+    footer a { color: var(--gold); }
+    footer .footer-links { margin: 16px 0; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    footer .copy { margin-top: 20px; color: #85a8c2; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-content">
+      <a href="index.html" class="brand">
+        <span class="brand-text">JC TAX<span class="sub">SOLUTIONS CORP</span></span>
+      </a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="services.html">Servicios</a>
+        <a href="about.html">Nosotros</a>
+        <a href="contact.html" class="active">Contacto</a>
+      </nav>
+      <a href="https://wa.me/15612134265" class="btn-whatsapp" target="_blank">WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Contáctanos</h1>
+      <p>Visítanos sin previa cita, llámanos o envíanos un mensaje directo a través de nuestro formulario.</p>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="container">
+      <!-- Formulario de Contacto Directo -->
+      <div class="contact-card">
+        <div class="form-header">
+          <h2>Envíanos un Mensaje</h2>
+          <p>Formulario de Contacto Directo</p>
+        </div>
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="nombre">Nombre Completo:</label>
+            <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ingrese su nombre completo" required>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono:</label>
+            <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="(561) 000-0000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo Electrónico:</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="correo@ejemplo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Oficina de Preferencia:</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="oficina" value="Belle Glade" checked> Belle Glade
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="oficina" value="Clewiston"> Clewiston
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="servicio">Servicio Requerido:</label>
+            <select id="servicio" name="servicio" class="form-control" required>
+              <option value="" disabled selected>Seleccionar servicio...</option>
+              <option value="Impuestos">Impuestos</option>
+              <option value="Contabilidad">Contabilidad</option>
+              <option value="ITIN">ITIN</option>
+              <option value="Incorporación">Incorporación</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="mensaje" rows="4" class="form-control" placeholder="Escriba su mensaje aquí..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+        </form>
+      </div>
+
+      <!-- Horarios -->
+      <div class="hours-card">
+        <h3 style="color: var(--navy); margin-bottom: 8px;">⏰ Horario de Atención</h3>
+        <table class="hours-table">
+          <tr><td>Lunes a Viernes (Todo el año)</td><td>9:00 AM &ndash; 5:00 PM</td></tr>
+          <tr><td>Temporada de Impuestos (Lunes a Sábado)</td><td>9:00 AM &ndash; 8:00 PM</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="locations">
+        <div class="location-card">
+          <iframe src="https://www.google.com/maps?q=1100+N+Main+St+Suite+103+Belle+Glade+FL+33430&output=embed" loading="lazy"></iframe>
+          <div class="location-info">
+            <h3>📍 Oficina Principal &mdash; Belle Glade</h3>
+            <p><span class="label">Dirección:</span> 1100 N Main St, Suite 103, Belle Glade, FL 33430</p>
+            <p><span class="label">Teléfono:</span> <a href="tel:+15618298002">561-829-8002</a></p>
+            <p><span class="label">Fax:</span> 561-914-8601</p>
+            <p><span class="label">Correo:</span> <a href="mailto:jctax56@gmail.com">jctax56@gmail.com</a></p>
+            <div class="location-actions">
+              <a href="tel:+15618298002" class="btn btn-dark">📞 Llamar</a>
+              <a href="https://wa.me/15612134265" class="btn btn-secondary" target="_blank">💬 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <iframe src="https://www.google.com/maps?q=208+E+Sugarland+Hwy+Clewiston+FL+33440&output=embed" loading="lazy"></iframe>
+          <div class="location-info">
+            <h3>📍 Oficina Clewiston</h3>
+            <p><span class="label">Dirección:</span> 208 E Sugarland Hwy, Clewiston, FL 33440</p>
+            <p><span class="label">Teléfono:</span> <a href="tel:+18634734001">863-473-4001</a></p>
+            <p><span class="label">Fax:</span> 561-914-8601</p>
+            <p><span class="label">Correo:</span> <a href="mailto:jctax56@gmail.com">jctax56@gmail.com</a></p>
+            <div class="location-actions">
+              <a href="tel:+18634734001" class="btn btn-dark">📞 Llamar</a>
+              <a href="https://wa.me/15612134265" class="btn btn-secondary" target="_blank">💬 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="logo">JC TAX<span>SOLUTIONS CORP</span></div>
+      <p>Impuestos &middot; Contabilidad &middot; ITIN &middot; Notaría &middot; Inmigración &middot; Nómina</p>
+      <div class="footer-links">
+        <a href="tel:+15618298002">📞 Belle Glade: 561-829-8002</a>
+        <a href="tel:+18634734001">📞 Clewiston: 863-473-4001</a>
+        <a href="https://wa.me/15612134265" target="_blank">💬 WhatsApp</a>
+        <a href="mailto:jctax56@gmail.com">✉️ jctax56@gmail.com</a>
+      </div>
+      <p class="copy">&copy; 2026 JC Tax Solutions Corp. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
